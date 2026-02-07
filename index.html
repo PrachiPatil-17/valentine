@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family: "Segoe UI", sans-serif;
+  background:#fff0f6;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+.page{
+  display:none;
+  min-height:100vh;
+  padding:40px 20px;
+}
+
+.show{
+  display:block;
+}
+
+button{
+  padding:14px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+  margin-top:25px;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+/* LETTER BOX */
+.letter{
+  max-width:600px;
+  margin:30px auto;
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  line-height:1.6;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* VIDEO SMALL */
+video{
+  width:320px;
+  max-width:90%;
+  border-radius:18px;
+  margin-top:20px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.25);
+}
+
+/* NO BUTTON */
+#no{
+  position:absolute;
+  background:#d9d9d9;
+  color:black;
+}
+
+/* HEARTS */
+.heart{
+  position:fixed;
+  font-size:30px;
+  animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+  from{top:-10%;}
+  to{top:110%;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="p1" class="page show">
+  <h1>Hey you 🤍</h1>
+  <p>There’s something waiting for you…</p>
+  <button onclick="go('p2')">Open 💌</button>
+</div>
+
+<!-- PAGE 2 : LETTER -->
+<div id="p2" class="page">
+  <div class="letter">
+    <p>
+      Oye maza modak,<br><br>
+
+      I just wanted to write this to remind you of something simple and true—
+      I care about you. Deeply.<br><br>
+
+      Sometimes I don’t say everything properly, sometimes I overthink,
+      sometimes my emotions get messy… but beneath all of that,
+      there’s only one constant: my feelings for you are real.<br><br>
+
+      I admire you. Your dedication, your dreams, the way you keep trying
+      even when things feel heavy. I see your efforts—even the ones you think
+      go unnoticed. And I want you to know that I’m proud of you.<br><br>
+
+      With you, I don’t just want moments—I want peace.
+      I want us to feel calm, safe, and understood with each other.<br><br>
+
+      Thank you for being you. Thank you for staying.
+      I’m here—with patience, care, and a lot of love for you 🤍<br><br>
+
+      — Always yours
+    </p>
+  </div>
+
+  <button onclick="go('p3')">One more thing 👀</button>
+</div>
+
+<!-- PAGE 3 : VIDEO -->
+<div id="p3" class="page">
+  <h2>Us 🤍</h2>
+
+  <video controls>
+    <source src="video.mp4" type="video/mp4">
+    Your browser does not support video.
+  </video>
+
+  <br>
+  <button onclick="go('p4')">Last question 💘</button>
+</div>
+
+<!-- PAGE 4 : PROPOSAL -->
+<div id="p4" class="page">
+  <h1>
+    Oye Swayam Sarpatil,<br>
+    will you be my Valentine? 💖
+  </h1>
+
+  <button onclick="yesClick()">YES 💕</button>
+  <button id="no">No 😏</button>
+</div>
+
+<!-- PAGE 5 : FINAL -->
+<div id="p5" class="page">
+  <h1>YAYYYYY 😭💖</h1>
+  <h2>I knew ittttt 🥺</h2>
+  <p>Happy Valentine’s Day 🤍</p>
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+  document.getElementById(id).classList.add('show');
+}
+
+// NO button runs
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", ()=>{
+  noBtn.style.left = Math.random()*70 + "vw";
+  noBtn.style.top  = Math.random()*70 + "vh";
+});
+
+// YES click + hearts
+function yesClick(){
+  go('p5');
+
+  for(let i=0;i<60;i++){
+    setTimeout(()=>{
+      let h = document.createElement("div");
+      h.className = "heart";
+      h.innerHTML = Math.random()>0.5 ? "❤️" : "💋";
+      h.style.left = Math.random()*100 + "vw";
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),4000);
+    }, i*100);
+  }
+}
+</script>
+
+</body>
+</html>
